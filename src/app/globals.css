@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+    --color-brand-brown: #2C2420;
+    --color-brand-brown-light: #3E342F;
+    --color-brand-sand: #F5F2ED;
+    --color-brand-sand-dark: #EAE4D9;
+    --color-brand-gold: #996515;
+    --color-brand-offwhite: #FAF9F6;
+
+    --font-serif: "Playfair Display", serif;
+    --font-sans: "Montserrat", sans-serif;
+
+    --animate-mask-reveal: mask-reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+
+    @keyframes mask-reveal {
+        0% {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        100% {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+}
+
+:root {
+    --background: #FAF9F6;
+    --foreground: #2C2420;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+}
+
+/* Custom selection color */
+::selection {
+    background-color: #996515;
+    color: #FAF9F6;
+}
+
+/* Smooth Scroll utility */
+.lenis.lenis-smooth {
+    height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
